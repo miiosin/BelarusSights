@@ -23,12 +23,37 @@ map.options.minZoom = 6;
 
 let markersGroup = L.layerGroup().addTo(map);
 
+const categoryColors = {
+  'Замки': '#b91c1c',
+  'Храмы': '#d97706',
+  'Природа': '#15803d',
+  'Архитектура': '#0284c7',
+  'Усадьбы': '#7c3aed'
+};
+
+function createCategoryIcon(category) {
+  const color = categoryColors[category] || '#0f766e';
+  return L.divIcon({
+    className: 'custom-map-pin',
+    html: `<svg width="26" height="34" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.32));">
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 8.25 12 20 12 20s12-11.75 12-20C24 5.373 18.627 0 12 0z" fill="${color}" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="12" cy="11.5" r="4.5" fill="#ffffff"/>
+    </svg>`,
+    iconSize: [26, 34],
+    iconAnchor: [13, 34],
+    popupAnchor: [0, -32]
+  });
+}
+
 function renderMarkers(places) {
   
   markersGroup.clearLayers();
 
   places.forEach(place => {
-    const marker = L.marker([place.lat, place.lng]);
+    const marker = L.marker([place.lat, place.lng], {
+      icon: createCategoryIcon(place.category),
+      title: place.title
+    });
     marker.bindPopup(`
       <div style="max-width: 210px; font-family: sans-serif; padding: 2px;">
         <img src="${place.image}" alt="${place.title}" style="

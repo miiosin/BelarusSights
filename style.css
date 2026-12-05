@@ -5,6 +5,10 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html, body {
   min-height: 100vh;
   background-color: #f4f6f8;
@@ -66,8 +70,26 @@ header {
 .header-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.btn-header-outline {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-header-outline:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.6);
 }
 
 .btn-lucky {
@@ -133,38 +155,101 @@ header {
 }
 
 .search-box input {
-  padding: 8px 16px;
+  padding: 8px 14px;
   border: 1px solid #d1d5db;
   border-radius: 8px;
-  width: 320px;
+  width: 220px;
   outline: none;
   font-size: 14px;
 }
 
+.search-box input:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
 .filters {
   display: flex;
-  gap: 12px;
+  gap: 10px;
 }
 
 .filters select {
-  padding: 8px 12px;
+  padding: 8px 10px;
   border: 1px solid #d1d5db;
   border-radius: 8px;
   background: #fff;
-  font-size: 14px;
+  font-size: 13px;
   cursor: pointer;
 }
 
 /* 1. Блок карты */
 #map-container {
-  width: 100%;
-  height: calc(100vh - 61px);
+  width: calc(100% - 28px);
+  margin: 0 14px;
+  height: calc(100vh - 102px);
+  min-height: 440px;
   position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 #map {
   width: 100%;
   height: 100%;
+}
+
+.custom-map-pin {
+  background: transparent;
+  border: none;
+}
+
+.map-legend {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 500;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  padding: 6px 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.legend-item {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.legend-item:hover {
+  background: #f3f4f6;
+}
+
+.legend-item.active {
+  background: #e6f4f1;
+  border-color: #0f766e;
+  color: #0f766e;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 /* 2. Нижний блок — Каталог мест */
@@ -174,11 +259,90 @@ header {
   margin: 0 auto;
 }
 
+.catalog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.catalog-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .catalog-title {
   font-size: 22px;
   font-weight: 700;
-  margin-bottom: 24px;
+  margin-bottom: 0;
   color: #374151;
+}
+
+.places-count {
+  background: #e6f4f1;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.catalog-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-fav-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-fav-filter:hover {
+  border-color: #e11d48;
+  color: #e11d48;
+}
+
+.btn-fav-filter.active {
+  background: #fff1f2;
+  border-color: #e11d48;
+  color: #be123c;
+}
+
+.btn-fav-filter.active svg {
+  fill: #e11d48;
+  stroke: #e11d48;
+}
+
+.btn-reset-filters {
+  background: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-reset-filters:hover {
+  background: #e5e7eb;
+  color: #111827;
 }
 
 /* Сетка карточек */
@@ -210,6 +374,128 @@ header {
   object-fit: cover;
 }
 
+/* Карусель фотографий в карточках и модальном окне */
+.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #e5e7eb;
+  user-select: none;
+}
+
+.card-carousel {
+  height: 180px;
+}
+
+.modal-carousel {
+  height: 270px;
+}
+
+.carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(17, 24, 39, 0.58);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  backdrop-filter: blur(2px);
+}
+
+.card:hover .carousel-btn,
+.modal-carousel .carousel-btn,
+.carousel:focus-within .carousel-btn {
+  opacity: 1;
+}
+
+.carousel-btn:hover {
+  background: rgba(15, 118, 110, 0.9);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-prev {
+  left: 8px;
+}
+
+.carousel-next {
+  right: 8px;
+}
+
+.modal-carousel .carousel-btn {
+  width: 36px;
+  height: 36px;
+}
+
+.modal-carousel .carousel-prev {
+  left: 12px;
+}
+
+.modal-carousel .carousel-next {
+  right: 12px;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(2px);
+  z-index: 5;
+}
+
+.carousel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-dot.active {
+  background: #ffffff;
+  transform: scale(1.25);
+}
+
+@media (hover: none) {
+  .carousel-btn {
+    opacity: 0.85;
+  }
+}
+
 .card-body {
   padding: 16px;
   display: flex;
@@ -232,10 +518,49 @@ header {
   border-radius: 6px;
 }
 
+.card-fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #4b5563;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.card-fav-btn:hover {
+  transform: scale(1.1);
+  background: #ffffff;
+  color: #e11d48;
+}
+
+.card-fav-btn.active {
+  color: #e11d48;
+}
+
+.card-fav-btn.active svg {
+  fill: #e11d48;
+}
+
 .card-title {
   font-size: 18px;
   font-weight: 700;
   margin-bottom: 4px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.card-title:hover {
+  color: #0f766e;
 }
 
 .card-region {
@@ -311,6 +636,26 @@ header {
 }
 
 @media (max-width: 768px) {
+  #map-container {
+    width: calc(100% - 16px);
+    margin: 0 8px;
+    height: 62vh;
+    min-height: 340px;
+  }
+
+  .map-legend {
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 4px;
+    padding: 4px 6px;
+  }
+
+  .legend-item {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+
   header {
     gap: 12px;
     padding: 12px;
@@ -542,6 +887,64 @@ header {
 
 .modal-btn:hover {
   background-color: #143e38;
+}
+
+.modal-btn-fav {
+  flex: 0 0 48px;
+  background-color: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  cursor: pointer;
+  padding: 0;
+}
+
+.modal-btn-fav:hover {
+  background-color: #fff1f2;
+  border-color: #e11d48;
+  color: #e11d48;
+}
+
+.modal-btn-fav.active {
+  background-color: #fff1f2;
+  border-color: #e11d48;
+  color: #e11d48;
+}
+
+.modal-btn-fav.active svg {
+  fill: #e11d48;
+}
+
+.scroll-top-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: #1b534b;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  z-index: 1500;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+  background: #0f766e;
+  transform: translateY(-2px);
 }
 
 @media (max-width: 600px) {
@@ -819,10 +1222,38 @@ header {
   line-height: 1.4;
 }
 
+.route-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.route-gallery img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .route-gallery {
+    grid-template-columns: 1fr;
+  }
+  .route-gallery img {
+    height: 170px;
+  }
+}
+
 .route-actions {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+.route-actions .btn {
+  flex: initial;
 }
 
 /* Стили страницы Совета/Памятки */
