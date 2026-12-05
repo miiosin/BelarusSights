@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BelarusSights — Достопримечательности Беларуси</title>
+  <link rel="icon" type="image/png" href="logo.png">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="style.css">
@@ -66,10 +67,29 @@
   
   <div id="map-container">
     <div id="map"></div>
+    <div class="map-legend" aria-label="Категории на карте">
+      <button type="button" class="legend-item" onclick="toggleCategoryFilter('Замки')"><span class="legend-dot" style="background:#b91c1c;"></span>Замки</button>
+      <button type="button" class="legend-item" onclick="toggleCategoryFilter('Храмы')"><span class="legend-dot" style="background:#d97706;"></span>Храмы</button>
+      <button type="button" class="legend-item" onclick="toggleCategoryFilter('Природа')"><span class="legend-dot" style="background:#15803d;"></span>Природа</button>
+      <button type="button" class="legend-item" onclick="toggleCategoryFilter('Архитектура')"><span class="legend-dot" style="background:#0284c7;"></span>Архитектура</button>
+      <button type="button" class="legend-item" onclick="toggleCategoryFilter('Усадьбы')"><span class="legend-dot" style="background:#7c3aed;"></span>Усадьбы</button>
+    </div>
   </div>
 
   <section id="catalog-container">
-    <h2 class="catalog-title">Достопримечательности</h2>
+    <div class="catalog-header">
+      <div class="catalog-title-group">
+        <h2 class="catalog-title">Достопримечательности</h2>
+        <span id="places-count" class="places-count"></span>
+      </div>
+      <div class="catalog-controls">
+        <button type="button" id="favorites-filter-btn" class="btn-fav-filter" title="Показать избранные места">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          Избранное <span id="fav-count-badge">0</span>
+        </button>
+        <button type="button" id="reset-filters-btn" class="btn-reset-filters" hidden>Сбросить</button>
+      </div>
+    </div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -119,7 +139,7 @@
   <div id="place-modal" class="modal-overlay" aria-hidden="true">
     <div class="modal-window" role="dialog" aria-modal="true">
       <button class="modal-close" id="modal-close-btn" aria-label="Закрыть">&times;</button>
-      <div class="modal-image-wrapper">
+      <div class="modal-image-wrapper" id="modal-image-wrapper">
         <img id="modal-img" src="" alt="" class="modal-img">
       </div>
       <div class="modal-content">
@@ -128,12 +148,19 @@
         <p id="modal-desc" class="modal-desc"></p>
         <div id="modal-details" class="modal-details"></div>
         <div class="modal-actions">
+          <button type="button" id="modal-fav-btn" class="modal-btn modal-btn-fav" aria-label="Добавить в избранное" title="Добавить в избранное">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
           <a id="modal-site-btn" href="#" target="_blank" class="modal-btn">Официальный сайт</a>
           <a id="modal-route-btn" href="#" target="_blank" class="modal-btn">Проложить маршрут</a>
         </div>
       </div>
     </div>
   </div>
+
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Наверх" title="Наверх к карте">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
 
   
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
