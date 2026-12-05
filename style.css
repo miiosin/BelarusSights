@@ -160,7 +160,7 @@ header {
   border-radius: 8px;
   width: 220px;
   outline: none;
-  font-size: 14px;
+  font-size: 12px;
 }
 
 .search-box input:focus {
